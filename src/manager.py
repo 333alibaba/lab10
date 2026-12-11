@@ -82,6 +82,13 @@ class Manager:
         Returns:
         -------
             Apartment | None: The Apartment object if found, otherwise None.
+        
+        Example:
+        -------
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment("A1")
+        
         """
         return self.apartments.get(apartment_key, None)
 
@@ -152,7 +159,15 @@ class Manager:
         ]
 
     def get_debtors(self, apartment_key: str, year: int, month: int) -> List[str]:
-        """Get a list of tenant names (debtors) for a given apartment key, year, and month."""
+        """Get a list of tenant names (debtors) for a given apartment key, year, and month.
+        
+        Example:
+        -------
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_debtors(apartment_key="A1", year=2023, month=10)
+        
+        """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
         output = []
@@ -189,6 +204,13 @@ class Manager:
         Returns:
         -------
             float: The calculated tax amount rounded to the nearest integer.
+        
+        Example:
+        -------
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(year=2023, month=10, tax_rate=0.085)
+        
         """
 
         total_income = sum(
@@ -223,6 +245,13 @@ class Manager:
         Returns:
         -------
             float: The annual balance.
+        
+        Example:
+        -------
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2023)
+        
         """
         total_income = sum(
             transfer.amount_pln
@@ -268,6 +297,13 @@ class Manager:
         Returns:
         -------
             bool: True if the tenant is blacklisted, False otherwise.
+
+        Example:
+        -------
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.check_tenant_blacklist("Jan Kowalski")
+        
         """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name
