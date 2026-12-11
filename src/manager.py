@@ -73,7 +73,16 @@ class Manager:
         return True
 
     def get_apartment(self, apartment_key: str) -> Apartment | None:
-        """Get an apartment by its key."""
+        """Get an apartment by its key.
+
+        Args:
+        ----
+            apartment_key (str): The unique key identifying the apartment.
+
+        Returns:
+        -------
+            Apartment | None: The Apartment object if found, otherwise None.
+        """
         return self.apartments.get(apartment_key, None)
 
     def get_apartment_costs(
@@ -169,7 +178,19 @@ class Manager:
         return output
 
     def calculate_tax(self, year: int, month: int, tax_rate: float) -> float:
-        """Calculate the tax amount based on the total income from transfers."""
+        """Calculate the tax amount based on the total income from transfers.
+
+        Args:
+        ----
+            year (int): The year for which to calculate the tax.
+            month (int): The month (1-12) for which to calculate the tax.
+            tax_rate (float): The tax rate as a decimal (e.g. 0.085).
+
+        Returns:
+        -------
+            float: The calculated tax amount rounded to the nearest integer.
+        """
+
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -194,6 +215,15 @@ class Manager:
 
     def get_annual_balance(self, year: int) -> float:
         """Calculate the annual balance for a given year based on transfers and bills."""
+        """
+        Args:
+        ----
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+        -------
+            float: The annual balance.
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -229,7 +259,16 @@ class Manager:
         return True
 
     def check_tenant_blacklist(self, tenant_name: str) -> bool:
-        """Check if a tenant is in the blacklist."""
+        """Check if a tenant is in the blacklist.
+
+        Args:
+        ----
+            tenant_name (str): The full name of the tenant to check.
+
+        Returns:
+        -------
+            bool: True if the tenant is blacklisted, False otherwise.
+        """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name
         )

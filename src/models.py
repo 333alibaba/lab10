@@ -46,7 +46,16 @@ class Apartment(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str, "Apartment"]:
-        """Load apartments from a JSON file and return a dictionary of Apartment instances."""
+        """Load apartments from a JSON file and return a dictionary of Apartment instances.
+
+        Args:
+        ----
+            file_path (str): Path to the JSON file containing apartments data.
+
+        Returns:
+        -------
+            Dict[str, Apartment]: Dictionary mapping apartment keys to Apartment instances.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -69,7 +78,16 @@ class Tenant(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str, "Tenant"]:
-        """Load tenants from a JSON file and return a dictionary of Tenant instances."""
+        """Load tenants from a JSON file and return a dictionary of Tenant instances.
+
+        Args:
+        ----
+            file_path (str): Path to the JSON file containing tenants data.
+
+        Returns:
+        -------
+            Dict[str, Tenant]: Dictionary mapping tenant keys to Tenant instances.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -109,7 +127,16 @@ class Transfer(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["Transfer"]:
-        """Load transfers from a JSON file and return a list of Transfer instances."""
+        """Load transfers from a JSON file and return a list of Transfer instances.
+
+        Args:
+        ----
+            file_path (str): Path to the JSON file containing transfers data.
+
+        Returns:
+        -------
+            List[Transfer]: List of Transfer instances loaded from the file.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -131,7 +158,16 @@ class Bill(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["Bill"]:
-        """Load bills from a JSON file and return a list of Bill instances."""
+        """Load bills from a JSON file and return a list of Bill instances.
+
+        Args:
+        ----
+            file_path (str): Path to the JSON file containing bills data.
+
+        Returns:
+        -------
+            List[Bill]: List of Bill instances loaded from the file.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
